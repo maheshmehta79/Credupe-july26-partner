@@ -14,6 +14,13 @@
       "static/chunks/main-app-06a98481fb785b68.js",
       "static/chunks/app/bff/auth/logout/route-50512ef2f4930802.js"
     ],
+    "/bff/auth/otp/verify/route": [
+      "static/chunks/webpack-786bc8dd37364a66.js",
+      "static/chunks/4bd1b696-e02f937272a3c24d.js",
+      "static/chunks/1684-130dcdc4369763bd.js",
+      "static/chunks/main-app-06a98481fb785b68.js",
+      "static/chunks/app/bff/auth/otp/verify/route-259a0b47f4acea58.js"
+    ],
     "/bff/auth/otp/request/route": [
       "static/chunks/webpack-786bc8dd37364a66.js",
       "static/chunks/4bd1b696-e02f937272a3c24d.js",
@@ -35,13 +42,6 @@
       "static/chunks/main-app-06a98481fb785b68.js",
       "static/chunks/app/bff/auth/partner-onboarding-finalize/route-8808a27c50daee74.js"
     ],
-    "/bff/auth/register/route": [
-      "static/chunks/webpack-786bc8dd37364a66.js",
-      "static/chunks/4bd1b696-e02f937272a3c24d.js",
-      "static/chunks/1684-130dcdc4369763bd.js",
-      "static/chunks/main-app-06a98481fb785b68.js",
-      "static/chunks/app/bff/auth/register/route-07e675b592e3e1b9.js"
-    ],
     "/bff/auth/refresh/route": [
       "static/chunks/webpack-786bc8dd37364a66.js",
       "static/chunks/4bd1b696-e02f937272a3c24d.js",
@@ -49,12 +49,19 @@
       "static/chunks/main-app-06a98481fb785b68.js",
       "static/chunks/app/bff/auth/refresh/route-aeb9bbe211861d7f.js"
     ],
-    "/bff/auth/otp/verify/route": [
+    "/bff/auth/register/route": [
       "static/chunks/webpack-786bc8dd37364a66.js",
       "static/chunks/4bd1b696-e02f937272a3c24d.js",
       "static/chunks/1684-130dcdc4369763bd.js",
       "static/chunks/main-app-06a98481fb785b68.js",
-      "static/chunks/app/bff/auth/otp/verify/route-259a0b47f4acea58.js"
+      "static/chunks/app/bff/auth/register/route-07e675b592e3e1b9.js"
+    ],
+    "/bff/proxy/[...path]/route": [
+      "static/chunks/webpack-786bc8dd37364a66.js",
+      "static/chunks/4bd1b696-e02f937272a3c24d.js",
+      "static/chunks/1684-130dcdc4369763bd.js",
+      "static/chunks/main-app-06a98481fb785b68.js",
+      "static/chunks/app/bff/proxy/[...path]/route-71d78762f50ffa1d.js"
     ],
     "/not-found": [
       "static/chunks/webpack-786bc8dd37364a66.js",
@@ -172,6 +179,18 @@
       "static/chunks/9774-d2baccb39a0ebead.js",
       "static/chunks/app/careers/page-73a6f134a24a89fe.js"
     ],
+    "/contact-us/page": [
+      "static/chunks/webpack-786bc8dd37364a66.js",
+      "static/chunks/4bd1b696-e02f937272a3c24d.js",
+      "static/chunks/1684-130dcdc4369763bd.js",
+      "static/chunks/main-app-06a98481fb785b68.js",
+      "static/chunks/44530001-b3ce8d1418bfe722.js",
+      "static/chunks/8877-2cde91cf1095a1e5.js",
+      "static/chunks/7244-08b141c92c5bd205.js",
+      "static/chunks/2606-6109c6eba41a3ede.js",
+      "static/chunks/9774-d2baccb39a0ebead.js",
+      "static/chunks/app/contact-us/page-6c13ddb2eb0b5827.js"
+    ],
     "/credit-cards/page": [
       "static/chunks/webpack-786bc8dd37364a66.js",
       "static/chunks/4bd1b696-e02f937272a3c24d.js",
@@ -240,6 +259,33 @@
       "static/chunks/9774-d2baccb39a0ebead.js",
       "static/chunks/app/employee-dashboard/page-68eb6b3c9c4b23bd.js"
     ],
+    "/employee-login/page": [
+      "static/chunks/webpack-786bc8dd37364a66.js",
+      "static/chunks/4bd1b696-e02f937272a3c24d.js",
+      "static/chunks/1684-130dcdc4369763bd.js",
+      "static/chunks/main-app-06a98481fb785b68.js",
+      "static/chunks/44530001-b3ce8d1418bfe722.js",
+      "static/chunks/8877-2cde91cf1095a1e5.js",
+      "static/chunks/7244-08b141c92c5bd205.js",
+      "static/chunks/9774-d2baccb39a0ebead.js",
+      "static/chunks/app/employee-login/page-ee227fbdaf4ee733.js"
+    ],
+    "/gold-loan/page": [
+      "static/chunks/webpack-786bc8dd37364a66.js",
+      "static/chunks/4bd1b696-e02f937272a3c24d.js",
+      "static/chunks/1684-130dcdc4369763bd.js",
+      "static/chunks/main-app-06a98481fb785b68.js",
+      "static/chunks/44530001-b3ce8d1418bfe722.js",
+      "static/chunks/8877-2cde91cf1095a1e5.js",
+      "static/chunks/7244-08b141c92c5bd205.js",
+      "static/chunks/9539-185d424e0acee0a2.js",
+      "static/chunks/1922-2338be832029faad.js",
+      "static/chunks/8566-bbff90cf0ee98df8.js",
+      "static/chunks/9774-d2baccb39a0ebead.js",
+      "static/chunks/2438-2051dc89c458ae56.js",
+      "static/chunks/941-c4ec4afde0f8b497.js",
+      "static/chunks/app/gold-loan/page-ed33bab32f1aaf56.js"
+    ],
     "/home-loan/page": [
       "static/chunks/webpack-786bc8dd37364a66.js",
       "static/chunks/4bd1b696-e02f937272a3c24d.js",
@@ -270,7 +316,7 @@
       "static/chunks/941-c4ec4afde0f8b497.js",
       "static/chunks/app/loan-against-property/page-c74038dce7b1c570.js"
     ],
-    "/contact-us/page": [
+    "/loan-intelligence/page": [
       "static/chunks/webpack-786bc8dd37364a66.js",
       "static/chunks/4bd1b696-e02f937272a3c24d.js",
       "static/chunks/1684-130dcdc4369763bd.js",
@@ -278,9 +324,9 @@
       "static/chunks/44530001-b3ce8d1418bfe722.js",
       "static/chunks/8877-2cde91cf1095a1e5.js",
       "static/chunks/7244-08b141c92c5bd205.js",
-      "static/chunks/2606-6109c6eba41a3ede.js",
+      "static/chunks/9992-02bb9c0c82e4a5e7.js",
       "static/chunks/9774-d2baccb39a0ebead.js",
-      "static/chunks/app/contact-us/page-6c13ddb2eb0b5827.js"
+      "static/chunks/app/loan-intelligence/page-4b33fbe9c064b8ef.js"
     ],
     "/login/page": [
       "static/chunks/webpack-786bc8dd37364a66.js",
@@ -309,7 +355,21 @@
       "static/chunks/941-c4ec4afde0f8b497.js",
       "static/chunks/app/micro-loan/page-4405ba2d3f3e1f71.js"
     ],
-    "/partner-gateway/page": [
+    "/partner-dashboard/page": [
+      "static/chunks/webpack-786bc8dd37364a66.js",
+      "static/chunks/4bd1b696-e02f937272a3c24d.js",
+      "static/chunks/1684-130dcdc4369763bd.js",
+      "static/chunks/main-app-06a98481fb785b68.js",
+      "static/chunks/44530001-b3ce8d1418bfe722.js",
+      "static/chunks/8877-2cde91cf1095a1e5.js",
+      "static/chunks/7244-08b141c92c5bd205.js",
+      "static/chunks/9539-185d424e0acee0a2.js",
+      "static/chunks/2606-6109c6eba41a3ede.js",
+      "static/chunks/1641-10ef0a75c8e02315.js",
+      "static/chunks/9774-d2baccb39a0ebead.js",
+      "static/chunks/app/partner-dashboard/page-47bd9c4c414973ee.js"
+    ],
+    "/page": [
       "static/chunks/webpack-786bc8dd37364a66.js",
       "static/chunks/4bd1b696-e02f937272a3c24d.js",
       "static/chunks/1684-130dcdc4369763bd.js",
@@ -318,9 +378,9 @@
       "static/chunks/8877-2cde91cf1095a1e5.js",
       "static/chunks/7244-08b141c92c5bd205.js",
       "static/chunks/2606-6109c6eba41a3ede.js",
-      "static/chunks/121-7772eeeef7687b63.js",
+      "static/chunks/6195-73e131a476b56e17.js",
       "static/chunks/9774-d2baccb39a0ebead.js",
-      "static/chunks/app/partner-gateway/page-30d7e0705d9e4efd.js"
+      "static/chunks/app/page-310cca9cf59222cb.js"
     ],
     "/personal-loan/page": [
       "static/chunks/webpack-786bc8dd37364a66.js",
@@ -338,6 +398,19 @@
       "static/chunks/941-c4ec4afde0f8b497.js",
       "static/chunks/app/personal-loan/page-2ab44468bce7bdd6.js"
     ],
+    "/partner-gateway/page": [
+      "static/chunks/webpack-786bc8dd37364a66.js",
+      "static/chunks/4bd1b696-e02f937272a3c24d.js",
+      "static/chunks/1684-130dcdc4369763bd.js",
+      "static/chunks/main-app-06a98481fb785b68.js",
+      "static/chunks/44530001-b3ce8d1418bfe722.js",
+      "static/chunks/8877-2cde91cf1095a1e5.js",
+      "static/chunks/7244-08b141c92c5bd205.js",
+      "static/chunks/2606-6109c6eba41a3ede.js",
+      "static/chunks/121-7772eeeef7687b63.js",
+      "static/chunks/9774-d2baccb39a0ebead.js",
+      "static/chunks/app/partner-gateway/page-30d7e0705d9e4efd.js"
+    ],
     "/portfolio/page": [
       "static/chunks/webpack-786bc8dd37364a66.js",
       "static/chunks/4bd1b696-e02f937272a3c24d.js",
@@ -351,7 +424,7 @@
       "static/chunks/9774-d2baccb39a0ebead.js",
       "static/chunks/app/portfolio/page-27a6e5fc55d8c140.js"
     ],
-    "/page": [
+    "/study-abroad/australia/page": [
       "static/chunks/webpack-786bc8dd37364a66.js",
       "static/chunks/4bd1b696-e02f937272a3c24d.js",
       "static/chunks/1684-130dcdc4369763bd.js",
@@ -359,10 +432,9 @@
       "static/chunks/44530001-b3ce8d1418bfe722.js",
       "static/chunks/8877-2cde91cf1095a1e5.js",
       "static/chunks/7244-08b141c92c5bd205.js",
-      "static/chunks/2606-6109c6eba41a3ede.js",
-      "static/chunks/6195-73e131a476b56e17.js",
       "static/chunks/9774-d2baccb39a0ebead.js",
-      "static/chunks/app/page-310cca9cf59222cb.js"
+      "static/chunks/1253-79600c6d0bb31d74.js",
+      "static/chunks/app/study-abroad/australia/page-6e52b59ff410f652.js"
     ],
     "/privacy-policy/page": [
       "static/chunks/webpack-786bc8dd37364a66.js",
@@ -374,17 +446,6 @@
       "static/chunks/7244-08b141c92c5bd205.js",
       "static/chunks/9774-d2baccb39a0ebead.js",
       "static/chunks/app/privacy-policy/page-7f9f7ce1c8425fd4.js"
-    ],
-    "/employee-login/page": [
-      "static/chunks/webpack-786bc8dd37364a66.js",
-      "static/chunks/4bd1b696-e02f937272a3c24d.js",
-      "static/chunks/1684-130dcdc4369763bd.js",
-      "static/chunks/main-app-06a98481fb785b68.js",
-      "static/chunks/44530001-b3ce8d1418bfe722.js",
-      "static/chunks/8877-2cde91cf1095a1e5.js",
-      "static/chunks/7244-08b141c92c5bd205.js",
-      "static/chunks/9774-d2baccb39a0ebead.js",
-      "static/chunks/app/employee-login/page-ee227fbdaf4ee733.js"
     ],
     "/study-abroad/france/page": [
       "static/chunks/webpack-786bc8dd37364a66.js",
@@ -410,6 +471,18 @@
       "static/chunks/1253-79600c6d0bb31d74.js",
       "static/chunks/app/study-abroad/germany/page-44ec148863349106.js"
     ],
+    "/study-abroad/ireland/page": [
+      "static/chunks/webpack-786bc8dd37364a66.js",
+      "static/chunks/4bd1b696-e02f937272a3c24d.js",
+      "static/chunks/1684-130dcdc4369763bd.js",
+      "static/chunks/main-app-06a98481fb785b68.js",
+      "static/chunks/44530001-b3ce8d1418bfe722.js",
+      "static/chunks/8877-2cde91cf1095a1e5.js",
+      "static/chunks/7244-08b141c92c5bd205.js",
+      "static/chunks/9774-d2baccb39a0ebead.js",
+      "static/chunks/1253-79600c6d0bb31d74.js",
+      "static/chunks/app/study-abroad/ireland/page-2c8ec414baa4aaf3.js"
+    ],
     "/study-abroad/netherlands/page": [
       "static/chunks/webpack-786bc8dd37364a66.js",
       "static/chunks/4bd1b696-e02f937272a3c24d.js",
@@ -422,33 +495,7 @@
       "static/chunks/1253-79600c6d0bb31d74.js",
       "static/chunks/app/study-abroad/netherlands/page-ad86c5737c13556b.js"
     ],
-    "/loan-intelligence/page": [
-      "static/chunks/webpack-786bc8dd37364a66.js",
-      "static/chunks/4bd1b696-e02f937272a3c24d.js",
-      "static/chunks/1684-130dcdc4369763bd.js",
-      "static/chunks/main-app-06a98481fb785b68.js",
-      "static/chunks/44530001-b3ce8d1418bfe722.js",
-      "static/chunks/8877-2cde91cf1095a1e5.js",
-      "static/chunks/7244-08b141c92c5bd205.js",
-      "static/chunks/9992-02bb9c0c82e4a5e7.js",
-      "static/chunks/9774-d2baccb39a0ebead.js",
-      "static/chunks/app/loan-intelligence/page-4b33fbe9c064b8ef.js"
-    ],
-    "/partner-dashboard/page": [
-      "static/chunks/webpack-786bc8dd37364a66.js",
-      "static/chunks/4bd1b696-e02f937272a3c24d.js",
-      "static/chunks/1684-130dcdc4369763bd.js",
-      "static/chunks/main-app-06a98481fb785b68.js",
-      "static/chunks/44530001-b3ce8d1418bfe722.js",
-      "static/chunks/8877-2cde91cf1095a1e5.js",
-      "static/chunks/7244-08b141c92c5bd205.js",
-      "static/chunks/9539-185d424e0acee0a2.js",
-      "static/chunks/2606-6109c6eba41a3ede.js",
-      "static/chunks/1641-10ef0a75c8e02315.js",
-      "static/chunks/9774-d2baccb39a0ebead.js",
-      "static/chunks/app/partner-dashboard/page-47bd9c4c414973ee.js"
-    ],
-    "/study-abroad/australia/page": [
+    "/study-abroad/new-zealand/page": [
       "static/chunks/webpack-786bc8dd37364a66.js",
       "static/chunks/4bd1b696-e02f937272a3c24d.js",
       "static/chunks/1684-130dcdc4369763bd.js",
@@ -458,9 +505,9 @@
       "static/chunks/7244-08b141c92c5bd205.js",
       "static/chunks/9774-d2baccb39a0ebead.js",
       "static/chunks/1253-79600c6d0bb31d74.js",
-      "static/chunks/app/study-abroad/australia/page-6e52b59ff410f652.js"
+      "static/chunks/app/study-abroad/new-zealand/page-77dfc52cb8823a5f.js"
     ],
-    "/study-abroad/ireland/page": [
+    "/study-abroad/sweden/page": [
       "static/chunks/webpack-786bc8dd37364a66.js",
       "static/chunks/4bd1b696-e02f937272a3c24d.js",
       "static/chunks/1684-130dcdc4369763bd.js",
@@ -470,7 +517,19 @@
       "static/chunks/7244-08b141c92c5bd205.js",
       "static/chunks/9774-d2baccb39a0ebead.js",
       "static/chunks/1253-79600c6d0bb31d74.js",
-      "static/chunks/app/study-abroad/ireland/page-2c8ec414baa4aaf3.js"
+      "static/chunks/app/study-abroad/sweden/page-f0bbe71c67140708.js"
+    ],
+    "/study-abroad/uk/page": [
+      "static/chunks/webpack-786bc8dd37364a66.js",
+      "static/chunks/4bd1b696-e02f937272a3c24d.js",
+      "static/chunks/1684-130dcdc4369763bd.js",
+      "static/chunks/main-app-06a98481fb785b68.js",
+      "static/chunks/44530001-b3ce8d1418bfe722.js",
+      "static/chunks/8877-2cde91cf1095a1e5.js",
+      "static/chunks/7244-08b141c92c5bd205.js",
+      "static/chunks/9774-d2baccb39a0ebead.js",
+      "static/chunks/1253-79600c6d0bb31d74.js",
+      "static/chunks/app/study-abroad/uk/page-67fd702c6f5c7d31.js"
     ],
     "/study-abroad/usa/page": [
       "static/chunks/webpack-786bc8dd37364a66.js",
@@ -514,7 +573,7 @@
       "static/chunks/5128-f85d57af658474ce.js",
       "static/chunks/app/study-in-india/chennai/page-66979eea3d18d2a8.js"
     ],
-    "/study-abroad/new-zealand/page": [
+    "/study-in-india/delhi/page": [
       "static/chunks/webpack-786bc8dd37364a66.js",
       "static/chunks/4bd1b696-e02f937272a3c24d.js",
       "static/chunks/1684-130dcdc4369763bd.js",
@@ -522,11 +581,14 @@
       "static/chunks/44530001-b3ce8d1418bfe722.js",
       "static/chunks/8877-2cde91cf1095a1e5.js",
       "static/chunks/7244-08b141c92c5bd205.js",
+      "static/chunks/9539-185d424e0acee0a2.js",
+      "static/chunks/1922-2338be832029faad.js",
+      "static/chunks/8566-bbff90cf0ee98df8.js",
       "static/chunks/9774-d2baccb39a0ebead.js",
-      "static/chunks/1253-79600c6d0bb31d74.js",
-      "static/chunks/app/study-abroad/new-zealand/page-77dfc52cb8823a5f.js"
+      "static/chunks/5128-f85d57af658474ce.js",
+      "static/chunks/app/study-in-india/delhi/page-ca832720128b3087.js"
     ],
-    "/study-abroad/uk/page": [
+    "/study-in-india/hyderabad/page": [
       "static/chunks/webpack-786bc8dd37364a66.js",
       "static/chunks/4bd1b696-e02f937272a3c24d.js",
       "static/chunks/1684-130dcdc4369763bd.js",
@@ -534,9 +596,41 @@
       "static/chunks/44530001-b3ce8d1418bfe722.js",
       "static/chunks/8877-2cde91cf1095a1e5.js",
       "static/chunks/7244-08b141c92c5bd205.js",
+      "static/chunks/9539-185d424e0acee0a2.js",
+      "static/chunks/1922-2338be832029faad.js",
+      "static/chunks/8566-bbff90cf0ee98df8.js",
       "static/chunks/9774-d2baccb39a0ebead.js",
-      "static/chunks/1253-79600c6d0bb31d74.js",
-      "static/chunks/app/study-abroad/uk/page-67fd702c6f5c7d31.js"
+      "static/chunks/5128-f85d57af658474ce.js",
+      "static/chunks/app/study-in-india/hyderabad/page-90212d0a11a3664f.js"
+    ],
+    "/study-in-india/mumbai/page": [
+      "static/chunks/webpack-786bc8dd37364a66.js",
+      "static/chunks/4bd1b696-e02f937272a3c24d.js",
+      "static/chunks/1684-130dcdc4369763bd.js",
+      "static/chunks/main-app-06a98481fb785b68.js",
+      "static/chunks/44530001-b3ce8d1418bfe722.js",
+      "static/chunks/8877-2cde91cf1095a1e5.js",
+      "static/chunks/7244-08b141c92c5bd205.js",
+      "static/chunks/9539-185d424e0acee0a2.js",
+      "static/chunks/1922-2338be832029faad.js",
+      "static/chunks/8566-bbff90cf0ee98df8.js",
+      "static/chunks/9774-d2baccb39a0ebead.js",
+      "static/chunks/5128-f85d57af658474ce.js",
+      "static/chunks/app/study-in-india/mumbai/page-6534db883e3f00c8.js"
+    ],
+    "/study-in-india/page": [
+      "static/chunks/webpack-786bc8dd37364a66.js",
+      "static/chunks/4bd1b696-e02f937272a3c24d.js",
+      "static/chunks/1684-130dcdc4369763bd.js",
+      "static/chunks/main-app-06a98481fb785b68.js",
+      "static/chunks/44530001-b3ce8d1418bfe722.js",
+      "static/chunks/8877-2cde91cf1095a1e5.js",
+      "static/chunks/7244-08b141c92c5bd205.js",
+      "static/chunks/9539-185d424e0acee0a2.js",
+      "static/chunks/1922-2338be832029faad.js",
+      "static/chunks/8566-bbff90cf0ee98df8.js",
+      "static/chunks/9774-d2baccb39a0ebead.js",
+      "static/chunks/app/study-in-india/page-c691417160188dea.js"
     ],
     "/study-in-india/kolkata/page": [
       "static/chunks/webpack-786bc8dd37364a66.js",
@@ -552,22 +646,6 @@
       "static/chunks/9774-d2baccb39a0ebead.js",
       "static/chunks/5128-f85d57af658474ce.js",
       "static/chunks/app/study-in-india/kolkata/page-64d6b07f61e200af.js"
-    ],
-    "/gold-loan/page": [
-      "static/chunks/webpack-786bc8dd37364a66.js",
-      "static/chunks/4bd1b696-e02f937272a3c24d.js",
-      "static/chunks/1684-130dcdc4369763bd.js",
-      "static/chunks/main-app-06a98481fb785b68.js",
-      "static/chunks/44530001-b3ce8d1418bfe722.js",
-      "static/chunks/8877-2cde91cf1095a1e5.js",
-      "static/chunks/7244-08b141c92c5bd205.js",
-      "static/chunks/9539-185d424e0acee0a2.js",
-      "static/chunks/1922-2338be832029faad.js",
-      "static/chunks/8566-bbff90cf0ee98df8.js",
-      "static/chunks/9774-d2baccb39a0ebead.js",
-      "static/chunks/2438-2051dc89c458ae56.js",
-      "static/chunks/941-c4ec4afde0f8b497.js",
-      "static/chunks/app/gold-loan/page-ed33bab32f1aaf56.js"
     ],
     "/terms-and-conditions/page": [
       "static/chunks/webpack-786bc8dd37364a66.js",
@@ -594,48 +672,6 @@
       "static/chunks/941-c4ec4afde0f8b497.js",
       "static/chunks/app/two-wheeler-loan/page-f65d6e5856dfd577.js"
     ],
-    "/study-in-india/mumbai/page": [
-      "static/chunks/webpack-786bc8dd37364a66.js",
-      "static/chunks/4bd1b696-e02f937272a3c24d.js",
-      "static/chunks/1684-130dcdc4369763bd.js",
-      "static/chunks/main-app-06a98481fb785b68.js",
-      "static/chunks/44530001-b3ce8d1418bfe722.js",
-      "static/chunks/8877-2cde91cf1095a1e5.js",
-      "static/chunks/7244-08b141c92c5bd205.js",
-      "static/chunks/9539-185d424e0acee0a2.js",
-      "static/chunks/1922-2338be832029faad.js",
-      "static/chunks/8566-bbff90cf0ee98df8.js",
-      "static/chunks/9774-d2baccb39a0ebead.js",
-      "static/chunks/5128-f85d57af658474ce.js",
-      "static/chunks/app/study-in-india/mumbai/page-6534db883e3f00c8.js"
-    ],
-    "/study-abroad/sweden/page": [
-      "static/chunks/webpack-786bc8dd37364a66.js",
-      "static/chunks/4bd1b696-e02f937272a3c24d.js",
-      "static/chunks/1684-130dcdc4369763bd.js",
-      "static/chunks/main-app-06a98481fb785b68.js",
-      "static/chunks/44530001-b3ce8d1418bfe722.js",
-      "static/chunks/8877-2cde91cf1095a1e5.js",
-      "static/chunks/7244-08b141c92c5bd205.js",
-      "static/chunks/9774-d2baccb39a0ebead.js",
-      "static/chunks/1253-79600c6d0bb31d74.js",
-      "static/chunks/app/study-abroad/sweden/page-f0bbe71c67140708.js"
-    ],
-    "/study-in-india/delhi/page": [
-      "static/chunks/webpack-786bc8dd37364a66.js",
-      "static/chunks/4bd1b696-e02f937272a3c24d.js",
-      "static/chunks/1684-130dcdc4369763bd.js",
-      "static/chunks/main-app-06a98481fb785b68.js",
-      "static/chunks/44530001-b3ce8d1418bfe722.js",
-      "static/chunks/8877-2cde91cf1095a1e5.js",
-      "static/chunks/7244-08b141c92c5bd205.js",
-      "static/chunks/9539-185d424e0acee0a2.js",
-      "static/chunks/1922-2338be832029faad.js",
-      "static/chunks/8566-bbff90cf0ee98df8.js",
-      "static/chunks/9774-d2baccb39a0ebead.js",
-      "static/chunks/5128-f85d57af658474ce.js",
-      "static/chunks/app/study-in-india/delhi/page-ca832720128b3087.js"
-    ],
     "/used-car-loan/page": [
       "static/chunks/webpack-786bc8dd37364a66.js",
       "static/chunks/4bd1b696-e02f937272a3c24d.js",
@@ -651,42 +687,6 @@
       "static/chunks/2438-2051dc89c458ae56.js",
       "static/chunks/941-c4ec4afde0f8b497.js",
       "static/chunks/app/used-car-loan/page-5a5bf3017b69c6cb.js"
-    ],
-    "/study-in-india/page": [
-      "static/chunks/webpack-786bc8dd37364a66.js",
-      "static/chunks/4bd1b696-e02f937272a3c24d.js",
-      "static/chunks/1684-130dcdc4369763bd.js",
-      "static/chunks/main-app-06a98481fb785b68.js",
-      "static/chunks/44530001-b3ce8d1418bfe722.js",
-      "static/chunks/8877-2cde91cf1095a1e5.js",
-      "static/chunks/7244-08b141c92c5bd205.js",
-      "static/chunks/9539-185d424e0acee0a2.js",
-      "static/chunks/1922-2338be832029faad.js",
-      "static/chunks/8566-bbff90cf0ee98df8.js",
-      "static/chunks/9774-d2baccb39a0ebead.js",
-      "static/chunks/app/study-in-india/page-c691417160188dea.js"
-    ],
-    "/study-in-india/hyderabad/page": [
-      "static/chunks/webpack-786bc8dd37364a66.js",
-      "static/chunks/4bd1b696-e02f937272a3c24d.js",
-      "static/chunks/1684-130dcdc4369763bd.js",
-      "static/chunks/main-app-06a98481fb785b68.js",
-      "static/chunks/44530001-b3ce8d1418bfe722.js",
-      "static/chunks/8877-2cde91cf1095a1e5.js",
-      "static/chunks/7244-08b141c92c5bd205.js",
-      "static/chunks/9539-185d424e0acee0a2.js",
-      "static/chunks/1922-2338be832029faad.js",
-      "static/chunks/8566-bbff90cf0ee98df8.js",
-      "static/chunks/9774-d2baccb39a0ebead.js",
-      "static/chunks/5128-f85d57af658474ce.js",
-      "static/chunks/app/study-in-india/hyderabad/page-90212d0a11a3664f.js"
-    ],
-    "/bff/proxy/[...path]/route": [
-      "static/chunks/webpack-786bc8dd37364a66.js",
-      "static/chunks/4bd1b696-e02f937272a3c24d.js",
-      "static/chunks/1684-130dcdc4369763bd.js",
-      "static/chunks/main-app-06a98481fb785b68.js",
-      "static/chunks/app/bff/proxy/[...path]/route-71d78762f50ffa1d.js"
     ]
   }
 }
