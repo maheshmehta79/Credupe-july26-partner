@@ -6,7 +6,7 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { Role, KycStatus, PartnerOnboardingStep, DocumentTag } from '@prisma/client';
+import { Role, KycStatus, PartnerOnboardingStep, DocumentTag, DocumentStatus } from '@prisma/client';
 import * as bcrypt from 'bcryptjs';
 import { createHash, randomBytes, randomInt } from 'crypto';
 import { PrismaService } from '../prisma/prisma.service';
@@ -167,13 +167,15 @@ export class PartnerOnboardingService {
           }
         : undefined;
 
-    const hasKycDocs = !!(dto.documentIds && dto.documentIds.length);
+    const hasKycDocs = !!(dto.kycDocuments && dto.kycDocuments.length);
     const hasBank = !!bankAccount;
     const onboardingStep: PartnerOnboardingStep = hasKycDocs && hasBank
       ? PartnerOnboardingStep.COMPLETE
       : hasKycDocs
       ? PartnerOnboardingStep.BANK_DETAILS
       : PartnerOnboardingStep.BUSINESS_DETAILS;
+    // KYC review still required even when docs are present — defaults to PENDING.
+    const kycStatus: KycStatus = KycStatus.PENDING;
 
     const user = await this.prisma.user.create({
       data: {
@@ -197,7 +199,7 @@ export class PartnerOnboardingService {
             pincode: dto.pincode,
             address: dto.address,
             bankAccount: bankAccount as any,
-            kycStatus: hasKycDocs ? KycStatus.PENDING : KycStatus.PENDING,
+            kycStatus,
             onboardingStep,
             mobileVerifiedAt: new Date(),
             emailVerifiedAt: new Date(),
@@ -209,12 +211,29 @@ export class PartnerOnboardingService {
       include: { partnerProfile: true },
     });
 
-    // Re-tag uploaded documents to this user as KYC owned-by partner
-    if (dto.documentIds?.length) {
-      await this.prisma.document.updateMany({
-        where: { id: { in: dto.documentIds } },
-        data: { ownerUserId: user.id, tag: DocumentTag.KYC, updatedBy: user.id },
-      });
+    // Create Document rows for any KYC files attached during the wizard. Storage
+    // is mocked for now — we record the file metadata so admins can review later.
+    if (dto.kycDocuments?.length) {
+      const userId = user.id;
+      await this.prisma.$transaction(
+        dto.kycDocuments.map((d) => {
+          const safeName = d.fileName.replace(/[^a-zA-Z0-9._-]/g, '_');
+          const storageKey = `kyc/${userId}/${Date.now()}-${d.tag}-${safeName}`;
+          return this.prisma.document.create({
+            data: {
+              ownerUserId: userId,
+              fileName: d.fileName,
+              mimeType: d.mimeType,
+              sizeBytes: d.sizeBytes,
+              storageKey,
+              tag: DocumentTag.KYC,
+              status: DocumentStatus.UPLOADED,
+              createdBy: userId,
+              updatedBy: userId,
+            },
+          });
+        }),
+      );
     }
 
     await this.audit.record({

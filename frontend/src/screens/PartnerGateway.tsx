@@ -53,6 +53,8 @@ type KycDoc = {
   documentId?: string;
   uploading: boolean;
   error?: string;
+  mimeType?: string;
+  sizeBytes?: number;
 };
 
 /* ────────────────────────────────────────────────────────────────────────── */
@@ -221,31 +223,20 @@ export default function PartnerOnboarding() {
   }
 
   async function handleFile(slot: string, file: File) {
-    setDocs((prev) => [...prev.filter((d) => d.slot !== slot), { slot, fileName: file.name, uploading: true }]);
-    try {
-      const presign = await credupeApi.documents.presign({
+    // Storage isn't wired up yet — collect file metadata in state and let
+    // `finalize` create the Document rows server-side. This way KYC upload
+    // works even though the wizard user isn't authenticated.
+    setDocs((prev) => [
+      ...prev.filter((d) => d.slot !== slot),
+      {
+        slot,
         fileName: file.name,
+        uploading: false,
+        documentId: `local-${slot}-${Date.now()}`, // sentinel so UI marks green
         mimeType: file.type || "application/octet-stream",
-        tag: "KYC",
-      });
-      // Storage is mocked — the presigned URL would 404 if PUT-ed. Skip the actual
-      // upload and just register the document so the partner can move forward.
-      const registered = await credupeApi.documents.register({
-        storageKey: presign.storageKey,
-        fileName: file.name,
-        mimeType: file.type,
         sizeBytes: file.size,
-        tag: "KYC",
-      });
-      setDocs((prev) =>
-        prev.map((d) =>
-          d.slot === slot ? { ...d, uploading: false, documentId: registered.id } : d,
-        ),
-      );
-    } catch (err) {
-      const msg = err instanceof CredupeApiError ? err.messages[0] : "Upload failed";
-      setDocs((prev) => prev.map((d) => (d.slot === slot ? { ...d, uploading: false, error: msg } : d)));
-    }
+      } as KycDoc,
+    ]);
   }
 
   function removeDoc(slot: string) {
@@ -274,13 +265,20 @@ export default function PartnerOnboarding() {
     }
     setSubmitting(true);
     try {
-      const documentIds = docs.filter((d) => d.documentId).map((d) => d.documentId!) as string[];
+      const kycDocuments = docs
+        .filter((d) => d.documentId)
+        .map((d) => ({
+          tag: d.slot,
+          fileName: d.fileName,
+          mimeType: d.mimeType,
+          sizeBytes: d.sizeBytes,
+        }));
       const res = await credupeApi.partnerOnboarding.finalize({
         onboardingToken,
         businessName, gstNumber, panNumber,
         city, state, pincode, address,
         bankName, accountHolder: accountHolder || businessName, accountNumber, ifsc,
-        documentIds,
+        kycDocuments,
       });
       setCreatedPartner({
         partnerCode: res.partner.partnerCode,

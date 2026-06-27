@@ -1,5 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsEmail, IsIn, IsNotEmpty, IsOptional, IsString, Length, Matches } from 'class-validator';
+import { Type } from 'class-transformer';
+import { IsEmail, IsIn, IsNotEmpty, IsOptional, IsString, Length, Matches, ValidateNested } from 'class-validator';
 
 export class RequestPartnerOtpDto {
   @ApiProperty({ enum: ['mobile', 'email'] })
@@ -33,6 +34,13 @@ export class StartPartnerOnboardingDto {
   @ApiProperty() @IsString() @IsNotEmpty() contactPerson: string;
 }
 
+export class PartnerOnboardingKycDocDto {
+  @ApiProperty() @IsString() @IsNotEmpty() tag: string;       // PAN | AADHAAR | GST | PHOTO | CHEQUE
+  @ApiProperty() @IsString() @IsNotEmpty() fileName: string;
+  @ApiProperty({ required: false }) @IsOptional() @IsString() mimeType?: string;
+  @ApiProperty({ required: false }) @IsOptional() sizeBytes?: number;
+}
+
 export class FinalizePartnerOnboardingDto {
   @ApiProperty() @IsString() @IsNotEmpty() onboardingToken: string;
   @ApiProperty() @IsString() @IsNotEmpty() businessName: string;
@@ -50,6 +58,8 @@ export class FinalizePartnerOnboardingDto {
   @ApiProperty({ required: false }) @IsOptional() @IsString() accountNumber?: string;
   @ApiProperty({ required: false }) @IsOptional() @IsString() ifsc?: string;
 
-  /** doc ids returned by POST /documents during the wizard. */
-  @ApiProperty({ required: false, type: [String] }) @IsOptional() documentIds?: string[];
+  /** KYC document metadata captured during the wizard — Document rows are created server-side. */
+  @ApiProperty({ required: false, type: [PartnerOnboardingKycDocDto] })
+  @IsOptional() @ValidateNested({ each: true }) @Type(() => PartnerOnboardingKycDocDto)
+  kycDocuments?: PartnerOnboardingKycDocDto[];
 }

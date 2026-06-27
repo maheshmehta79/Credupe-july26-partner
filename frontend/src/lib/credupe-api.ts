@@ -267,7 +267,7 @@ export const credupeApi = {
       accountHolder?: string;
       accountNumber?: string;
       ifsc?: string;
-      documentIds?: string[];
+      kycDocuments?: Array<{ tag: string; fileName: string; mimeType?: string; sizeBytes?: number }>;
     }) {
       const res = await authCall<{
         user: { id: string; email: string; role: string };

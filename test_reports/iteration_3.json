@@ -1,0 +1,40 @@
+{
+  "summary": "Verified all 4 retest items pass. (1) KYC step in /partner-gateway wizard no longer hits /documents/* — files are kept client-side and submitted as kycDocuments[] inside finalize. Slot turns green with remove button on file selection; Continue advances to Bank. (2) Finalize succeeds, success screen shows new partnerCode (CRD-PA00005 generated), 'Open my dashboard' auto-logs in as the new PARTNER, and /partner-dashboard/documents lists all 4 uploaded KYC docs with status UPLOADED and tag KYC. (3) Profile tab for seeded partner@credupe.local now renders all expected fields: GST=29AABCA1234C1ZN, PAN=AABCA1234C, City Bangalore/KA/560001, Bank HDFC Bank, Holder 'Acme Financial Services LLP', Account ••••6789, IFSC HDFC0000123 — no '—' placeholders. (4) Backend regression: all 15 pytest cases pass (added a new sub-assertion inside test_full_flow_finalize_creates_partner_with_crd_code that posts kycDocuments[] and verifies the resulting Document rows are queryable via /partner-dashboard/documents).",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_partner_onboarding_and_dashboard.py",
+    "/app/test_reports/pytest/iteration_3_partner.xml"
+  ],
+  "action_items": [
+    "Optional / non-blocking — none of these are blockers for the current spec, but worth picking up in a future cleanup pass:",
+    "PartnerGateway.tsx is still 892 lines (>700 guideline). Consider extracting DocSlot / StepShell / OtpStep into separate files.",
+    "Header 'Login' link vs login form submit share the same accessible name 'Login' — minor a11y duplication.",
+    "partner-onboarding.service.ts generatePartnerCode still uses a read-then-write loop; under horizontal scale this can race. A Postgres SEQUENCE would harden it."
+  ],
+  "critical_code_review_comments": [
+    "Fix for KYC presign 401 is clean and minimal: client just stores File metadata and finalize() server-side creates Document rows in a $transaction with the new userId. This keeps the ownership trail intact (createdBy/updatedBy/ownerUserId all = new user). Storage is mocked — only a synthetic storageKey is recorded.",
+    "KycStatus is now correctly always PENDING after wizard finalize (admin must manually verify), regardless of whether docs were attached. Comment ternary collapse from iter 2 is resolved by simply assigning KycStatus.PENDING directly.",
+    "DTO addition PartnerOnboardingKycDocDto uses ValidateNested + Type — correct class-validator usage; whitelist/transform should still strip unknown props at the controller level (verify if global ValidationPipe has whitelist:true)."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_partner_onboarding_and_dashboard.py (extended test_full_flow_finalize_creates_partner_with_crd_code to submit 4 kycDocuments[] and assert the resulting Document rows are returned by /partner-dashboard/documents with tag=KYC)"
+  ],
+  "success_rate": {
+    "backend": "100% (15/15 pytest)",
+    "frontend": "100% (UI wizard PASS end-to-end: contact→mobile OTP→email OTP→business→KYC(4 files)→bank→finalize→CRD-PA00005→dashboard with KYC docs visible. Profile tab seed renders all 9 expected fields.)"
+  },
+  "test_credentials": "partner@credupe.local / Partner@123 (seeded PARTNER, CRD-PA00001, GOLD, KYC VERIFIED) and admin@credupe.local / Admin@12345 (ADMIN). UI-wizard run created CRD-PA00005 with email test_ui_534312@credupe.test (throw-away).",
+  "seed_data_creation": "Seeded partner@credupe.local now has gstNumber=29AABCA1234C1ZN, panNumber=AABCA1234C, panLast4=234C, bankAccount={bankName:'HDFC Bank', accountHolder:'Acme Financial Services LLP', accountNumber:'50100123456789', ifsc:'HDFC0000123'}, city=Bangalore, state=KA, pincode=560001, address='4th Floor, Tech Park, Whitefield'. All confirmed live via GET /api/v1/partners/me. KYC fixtures at /tmp/kycfix/{pan.pdf,aadhaar.pdf,photo.jpg,cheque.pdf}.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Partner module is fully green — backend (15/15 pytest), full UI wizard (set_input_files on the 5 hidden file inputs at indices 0=PAN, 1=AADHAAR, 2=GST(optional), 3=PHOTO, 4=CHEQUE), dashboard profile tab, and documents listing all verified. Notable: there's NO /api/v1/partner-dashboard/profile endpoint — Profile tab fetches via credupeApi.partner.me() → GET /api/v1/partners/me (which returns the full PartnerProfile model including bankAccount JSON). For new wizard-created partners, finalize returns generatedPassword in the response since the wizard didn't collect one — the success screen surfaces it as 'Temporary Password'.",
+  "rca_of_the_issue": "Previous iteration's 401 on KYC presign is fixed at the architectural level: the wizard no longer touches /documents endpoints. handleFile() now just records {tag,fileName,mimeType,sizeBytes} into local state and flips the slot to green. submitBank() includes that array as kycDocuments inside the finalize body. The backend finalize() — already inside a path that creates the User+PartnerProfile — now also creates the Document rows in the same $transaction with ownerUserId=newUser.id. Net effect: no auth required during the wizard, no broken ownership trail, files never actually leave the browser (storage is still mocked, but storageKey is synthesised so admins can later wire real S3/R2)."
+}

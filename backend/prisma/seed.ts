@@ -53,7 +53,17 @@ async function main() {
           contactPerson: 'Neha Verma',
           email: 'partner@credupe.local',
           mobile: '+919999900002',
-          city: 'Bangalore', state: 'KA',
+          city: 'Bangalore', state: 'KA', pincode: '560001',
+          address: '4th Floor, Tech Park, Whitefield',
+          gstNumber: '29AABCA1234C1ZN',
+          panNumber: 'AABCA1234C',
+          panLast4: '234C',
+          bankAccount: {
+            bankName: 'HDFC Bank',
+            accountHolder: 'Acme Financial Services LLP',
+            accountNumber: '50100123456789',
+            ifsc: 'HDFC0000123',
+          },
           kycStatus: 'VERIFIED',
           onboardingStep: 'COMPLETE',
           tier: 'GOLD',
@@ -64,7 +74,23 @@ async function main() {
         },
       },
     },
-    update: {},
+    update: {
+      partnerProfile: {
+        update: {
+          gstNumber: '29AABCA1234C1ZN',
+          panNumber: 'AABCA1234C',
+          panLast4: '234C',
+          pincode: '560001',
+          address: '4th Floor, Tech Park, Whitefield',
+          bankAccount: {
+            bankName: 'HDFC Bank',
+            accountHolder: 'Acme Financial Services LLP',
+            accountNumber: '50100123456789',
+            ifsc: 'HDFC0000123',
+          },
+        },
+      },
+    },
   });
 
   // ── Demo employee (internal loan officer)

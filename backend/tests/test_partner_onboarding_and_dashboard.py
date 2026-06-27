@@ -180,7 +180,7 @@ class TestPartnerOnboarding:
         assert ev["bothVerified"] is True
         token = ev["onboardingToken"]
 
-        # Finalize
+        # Finalize — include kycDocuments[] metadata (no presign/register involved)
         fr = s.post(
             f"{API}/partner-onboarding/finalize",
             json={
@@ -189,8 +189,14 @@ class TestPartnerOnboarding:
                 "city": "Bengaluru",
                 "state": "KA",
                 "pincode": "560001",
+                "kycDocuments": [
+                    {"tag": "PAN", "fileName": "pan.pdf", "mimeType": "application/pdf", "sizeBytes": 1024},
+                    {"tag": "AADHAAR", "fileName": "aadhaar.pdf", "mimeType": "application/pdf", "sizeBytes": 2048},
+                    {"tag": "PHOTO", "fileName": "photo.jpg", "mimeType": "image/jpeg", "sizeBytes": 4096},
+                    {"tag": "CHEQUE", "fileName": "cheque.pdf", "mimeType": "application/pdf", "sizeBytes": 1500},
+                ],
             },
-            timeout=15,
+            timeout=20,
         )
         assert fr.status_code == 201, f"Finalize failed: {fr.status_code} {fr.text}"
         body = _unwrap(fr)
@@ -198,6 +204,20 @@ class TestPartnerOnboarding:
         assert re.match(r"^CRD-PA\d{5}$", body["partner"]["partnerCode"]), \
             f"Bad partnerCode: {body['partner']['partnerCode']}"
         assert body["user"]["role"] == "PARTNER"
+
+        # Verify documents were created server-side via finalize.
+        new_token = body["accessToken"]
+        dr = s.get(
+            f"{API}/partner-dashboard/documents",
+            headers={"Authorization": f"Bearer {new_token}"},
+            timeout=15,
+        )
+        assert dr.status_code == 200, dr.text
+        docs_body = _unwrap(dr)
+        docs = docs_body if isinstance(docs_body, list) else docs_body.get("items") or docs_body.get("documents") or []
+        assert len(docs) >= 4, f"Expected >=4 KYC docs created server-side, got {len(docs)}: {docs_body}"
+        tags = {d.get("tag") for d in docs if isinstance(d, dict)}
+        assert "KYC" in tags, f"Document tag should be KYC, got tags={tags}"
 
 
 # ─── Dashboard tests ───────────────────────────────────────────────────────

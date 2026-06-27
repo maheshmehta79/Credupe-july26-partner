@@ -1,30 +1,6 @@
 {
   "version": 4,
   "routes": {
-    "/about-us": {
-      "experimentalBypassFor": [
-        {
-          "type": "header",
-          "key": "Next-Action"
-        },
-        {
-          "type": "header",
-          "key": "content-type",
-          "value": "multipart/form-data;.*"
-        }
-      ],
-      "initialRevalidateSeconds": false,
-      "srcRoute": "/about-us",
-      "dataRoute": "/about-us.rsc",
-      "allowHeader": [
-        "host",
-        "x-matched-path",
-        "x-prerender-revalidate",
-        "x-prerender-revalidate-if-generated",
-        "x-next-revalidated-tags",
-        "x-next-revalidate-tag-token"
-      ]
-    },
     "/business-loan": {
       "experimentalBypassFor": [
         {
@@ -49,7 +25,7 @@
         "x-next-revalidate-tag-token"
       ]
     },
-    "/careers": {
+    "/about-us": {
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -62,8 +38,8 @@
         }
       ],
       "initialRevalidateSeconds": false,
-      "srcRoute": "/careers",
-      "dataRoute": "/careers.rsc",
+      "srcRoute": "/about-us",
+      "dataRoute": "/about-us.rsc",
       "allowHeader": [
         "host",
         "x-matched-path",
@@ -97,30 +73,6 @@
         "x-next-revalidate-tag-token"
       ]
     },
-    "/contact-us": {
-      "experimentalBypassFor": [
-        {
-          "type": "header",
-          "key": "Next-Action"
-        },
-        {
-          "type": "header",
-          "key": "content-type",
-          "value": "multipart/form-data;.*"
-        }
-      ],
-      "initialRevalidateSeconds": false,
-      "srcRoute": "/contact-us",
-      "dataRoute": "/contact-us.rsc",
-      "allowHeader": [
-        "host",
-        "x-matched-path",
-        "x-prerender-revalidate",
-        "x-prerender-revalidate-if-generated",
-        "x-next-revalidated-tags",
-        "x-next-revalidate-tag-token"
-      ]
-    },
     "/car-loan": {
       "experimentalBypassFor": [
         {
@@ -136,6 +88,30 @@
       "initialRevalidateSeconds": false,
       "srcRoute": "/car-loan",
       "dataRoute": "/car-loan.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/contact-us": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "Next-Action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/contact-us",
+      "dataRoute": "/contact-us.rsc",
       "allowHeader": [
         "host",
         "x-matched-path",
@@ -169,30 +145,6 @@
         "x-next-revalidate-tag-token"
       ]
     },
-    "/customer-dashboard": {
-      "experimentalBypassFor": [
-        {
-          "type": "header",
-          "key": "Next-Action"
-        },
-        {
-          "type": "header",
-          "key": "content-type",
-          "value": "multipart/form-data;.*"
-        }
-      ],
-      "initialRevalidateSeconds": false,
-      "srcRoute": "/customer-dashboard",
-      "dataRoute": "/customer-dashboard.rsc",
-      "allowHeader": [
-        "host",
-        "x-matched-path",
-        "x-prerender-revalidate",
-        "x-prerender-revalidate-if-generated",
-        "x-next-revalidated-tags",
-        "x-next-revalidate-tag-token"
-      ]
-    },
     "/credit-cards": {
       "experimentalBypassFor": [
         {
@@ -217,7 +169,7 @@
         "x-next-revalidate-tag-token"
       ]
     },
-    "/employee-dashboard": {
+    "/customer-dashboard": {
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -230,8 +182,8 @@
         }
       ],
       "initialRevalidateSeconds": false,
-      "srcRoute": "/employee-dashboard",
-      "dataRoute": "/employee-dashboard.rsc",
+      "srcRoute": "/customer-dashboard",
+      "dataRoute": "/customer-dashboard.rsc",
       "allowHeader": [
         "host",
         "x-matched-path",
@@ -241,7 +193,7 @@
         "x-next-revalidate-tag-token"
       ]
     },
-    "/gold-loan": {
+    "/education-loan": {
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -254,8 +206,8 @@
         }
       ],
       "initialRevalidateSeconds": false,
-      "srcRoute": "/gold-loan",
-      "dataRoute": "/gold-loan.rsc",
+      "srcRoute": "/education-loan",
+      "dataRoute": "/education-loan.rsc",
       "allowHeader": [
         "host",
         "x-matched-path",
@@ -289,6 +241,30 @@
         "x-next-revalidate-tag-token"
       ]
     },
+    "/employee-dashboard": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "Next-Action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/employee-dashboard",
+      "dataRoute": "/employee-dashboard.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
     "/home-loan": {
       "experimentalBypassFor": [
         {
@@ -304,6 +280,30 @@
       "initialRevalidateSeconds": false,
       "srcRoute": "/home-loan",
       "dataRoute": "/home-loan.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/gold-loan": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "Next-Action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/gold-loan",
+      "dataRoute": "/gold-loan.rsc",
       "allowHeader": [
         "host",
         "x-matched-path",
@@ -361,30 +361,6 @@
         "x-next-revalidate-tag-token"
       ]
     },
-    "/micro-loan": {
-      "experimentalBypassFor": [
-        {
-          "type": "header",
-          "key": "Next-Action"
-        },
-        {
-          "type": "header",
-          "key": "content-type",
-          "value": "multipart/form-data;.*"
-        }
-      ],
-      "initialRevalidateSeconds": false,
-      "srcRoute": "/micro-loan",
-      "dataRoute": "/micro-loan.rsc",
-      "allowHeader": [
-        "host",
-        "x-matched-path",
-        "x-prerender-revalidate",
-        "x-prerender-revalidate-if-generated",
-        "x-next-revalidated-tags",
-        "x-next-revalidate-tag-token"
-      ]
-    },
     "/login": {
       "experimentalBypassFor": [
         {
@@ -409,7 +385,7 @@
         "x-next-revalidate-tag-token"
       ]
     },
-    "/partner-dashboard": {
+    "/micro-loan": {
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -422,8 +398,8 @@
         }
       ],
       "initialRevalidateSeconds": false,
-      "srcRoute": "/partner-dashboard",
-      "dataRoute": "/partner-dashboard.rsc",
+      "srcRoute": "/micro-loan",
+      "dataRoute": "/micro-loan.rsc",
       "allowHeader": [
         "host",
         "x-matched-path",
@@ -481,6 +457,30 @@
         "x-next-revalidate-tag-token"
       ]
     },
+    "/partner-dashboard": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "Next-Action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/partner-dashboard",
+      "dataRoute": "/partner-dashboard.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
     "/personal-loan": {
       "experimentalBypassFor": [
         {
@@ -496,6 +496,54 @@
       "initialRevalidateSeconds": false,
       "srcRoute": "/personal-loan",
       "dataRoute": "/personal-loan.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/privacy-policy": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "Next-Action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/privacy-policy",
+      "dataRoute": "/privacy-policy.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/portfolio": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "Next-Action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/portfolio",
+      "dataRoute": "/portfolio.rsc",
       "allowHeader": [
         "host",
         "x-matched-path",
@@ -553,7 +601,7 @@
         "x-next-revalidate-tag-token"
       ]
     },
-    "/privacy-policy": {
+    "/study-abroad/ireland": {
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -566,8 +614,8 @@
         }
       ],
       "initialRevalidateSeconds": false,
-      "srcRoute": "/privacy-policy",
-      "dataRoute": "/privacy-policy.rsc",
+      "srcRoute": "/study-abroad/ireland",
+      "dataRoute": "/study-abroad/ireland.rsc",
       "allowHeader": [
         "host",
         "x-matched-path",
@@ -601,7 +649,7 @@
         "x-next-revalidate-tag-token"
       ]
     },
-    "/study-abroad/ireland": {
+    "/study-abroad/sweden": {
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -614,8 +662,8 @@
         }
       ],
       "initialRevalidateSeconds": false,
-      "srcRoute": "/study-abroad/ireland",
-      "dataRoute": "/study-abroad/ireland.rsc",
+      "srcRoute": "/study-abroad/sweden",
+      "dataRoute": "/study-abroad/sweden.rsc",
       "allowHeader": [
         "host",
         "x-matched-path",
@@ -625,7 +673,7 @@
         "x-next-revalidate-tag-token"
       ]
     },
-    "/study-abroad/netherlands": {
+    "/study-abroad/new-zealand": {
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -638,8 +686,8 @@
         }
       ],
       "initialRevalidateSeconds": false,
-      "srcRoute": "/study-abroad/netherlands",
-      "dataRoute": "/study-abroad/netherlands.rsc",
+      "srcRoute": "/study-abroad/new-zealand",
+      "dataRoute": "/study-abroad/new-zealand.rsc",
       "allowHeader": [
         "host",
         "x-matched-path",
@@ -649,7 +697,7 @@
         "x-next-revalidate-tag-token"
       ]
     },
-    "/portfolio": {
+    "/study-abroad/usa": {
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -662,8 +710,8 @@
         }
       ],
       "initialRevalidateSeconds": false,
-      "srcRoute": "/portfolio",
-      "dataRoute": "/portfolio.rsc",
+      "srcRoute": "/study-abroad/usa",
+      "dataRoute": "/study-abroad/usa.rsc",
       "allowHeader": [
         "host",
         "x-matched-path",
@@ -697,54 +745,6 @@
         "x-next-revalidate-tag-token"
       ]
     },
-    "/study-abroad/sweden": {
-      "experimentalBypassFor": [
-        {
-          "type": "header",
-          "key": "Next-Action"
-        },
-        {
-          "type": "header",
-          "key": "content-type",
-          "value": "multipart/form-data;.*"
-        }
-      ],
-      "initialRevalidateSeconds": false,
-      "srcRoute": "/study-abroad/sweden",
-      "dataRoute": "/study-abroad/sweden.rsc",
-      "allowHeader": [
-        "host",
-        "x-matched-path",
-        "x-prerender-revalidate",
-        "x-prerender-revalidate-if-generated",
-        "x-next-revalidated-tags",
-        "x-next-revalidate-tag-token"
-      ]
-    },
-    "/education-loan": {
-      "experimentalBypassFor": [
-        {
-          "type": "header",
-          "key": "Next-Action"
-        },
-        {
-          "type": "header",
-          "key": "content-type",
-          "value": "multipart/form-data;.*"
-        }
-      ],
-      "initialRevalidateSeconds": false,
-      "srcRoute": "/education-loan",
-      "dataRoute": "/education-loan.rsc",
-      "allowHeader": [
-        "host",
-        "x-matched-path",
-        "x-prerender-revalidate",
-        "x-prerender-revalidate-if-generated",
-        "x-next-revalidated-tags",
-        "x-next-revalidate-tag-token"
-      ]
-    },
     "/study-in-india/bangalore": {
       "experimentalBypassFor": [
         {
@@ -760,6 +760,30 @@
       "initialRevalidateSeconds": false,
       "srcRoute": "/study-in-india/bangalore",
       "dataRoute": "/study-in-india/bangalore.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/careers": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "Next-Action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/careers",
+      "dataRoute": "/careers.rsc",
       "allowHeader": [
         "host",
         "x-matched-path",
@@ -817,30 +841,6 @@
         "x-next-revalidate-tag-token"
       ]
     },
-    "/study-in-india/hyderabad": {
-      "experimentalBypassFor": [
-        {
-          "type": "header",
-          "key": "Next-Action"
-        },
-        {
-          "type": "header",
-          "key": "content-type",
-          "value": "multipart/form-data;.*"
-        }
-      ],
-      "initialRevalidateSeconds": false,
-      "srcRoute": "/study-in-india/hyderabad",
-      "dataRoute": "/study-in-india/hyderabad.rsc",
-      "allowHeader": [
-        "host",
-        "x-matched-path",
-        "x-prerender-revalidate",
-        "x-prerender-revalidate-if-generated",
-        "x-next-revalidated-tags",
-        "x-next-revalidate-tag-token"
-      ]
-    },
     "/study-in-india/kolkata": {
       "experimentalBypassFor": [
         {
@@ -856,78 +856,6 @@
       "initialRevalidateSeconds": false,
       "srcRoute": "/study-in-india/kolkata",
       "dataRoute": "/study-in-india/kolkata.rsc",
-      "allowHeader": [
-        "host",
-        "x-matched-path",
-        "x-prerender-revalidate",
-        "x-prerender-revalidate-if-generated",
-        "x-next-revalidated-tags",
-        "x-next-revalidate-tag-token"
-      ]
-    },
-    "/study-in-india/mumbai": {
-      "experimentalBypassFor": [
-        {
-          "type": "header",
-          "key": "Next-Action"
-        },
-        {
-          "type": "header",
-          "key": "content-type",
-          "value": "multipart/form-data;.*"
-        }
-      ],
-      "initialRevalidateSeconds": false,
-      "srcRoute": "/study-in-india/mumbai",
-      "dataRoute": "/study-in-india/mumbai.rsc",
-      "allowHeader": [
-        "host",
-        "x-matched-path",
-        "x-prerender-revalidate",
-        "x-prerender-revalidate-if-generated",
-        "x-next-revalidated-tags",
-        "x-next-revalidate-tag-token"
-      ]
-    },
-    "/terms-and-conditions": {
-      "experimentalBypassFor": [
-        {
-          "type": "header",
-          "key": "Next-Action"
-        },
-        {
-          "type": "header",
-          "key": "content-type",
-          "value": "multipart/form-data;.*"
-        }
-      ],
-      "initialRevalidateSeconds": false,
-      "srcRoute": "/terms-and-conditions",
-      "dataRoute": "/terms-and-conditions.rsc",
-      "allowHeader": [
-        "host",
-        "x-matched-path",
-        "x-prerender-revalidate",
-        "x-prerender-revalidate-if-generated",
-        "x-next-revalidated-tags",
-        "x-next-revalidate-tag-token"
-      ]
-    },
-    "/two-wheeler-loan": {
-      "experimentalBypassFor": [
-        {
-          "type": "header",
-          "key": "Next-Action"
-        },
-        {
-          "type": "header",
-          "key": "content-type",
-          "value": "multipart/form-data;.*"
-        }
-      ],
-      "initialRevalidateSeconds": false,
-      "srcRoute": "/two-wheeler-loan",
-      "dataRoute": "/two-wheeler-loan.rsc",
       "allowHeader": [
         "host",
         "x-matched-path",
@@ -961,6 +889,54 @@
         "x-next-revalidate-tag-token"
       ]
     },
+    "/terms-and-conditions": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "Next-Action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/terms-and-conditions",
+      "dataRoute": "/terms-and-conditions.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/study-in-india/mumbai": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "Next-Action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/study-in-india/mumbai",
+      "dataRoute": "/study-in-india/mumbai.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
     "/used-car-loan": {
       "experimentalBypassFor": [
         {
@@ -985,7 +961,7 @@
         "x-next-revalidate-tag-token"
       ]
     },
-    "/study-abroad/new-zealand": {
+    "/study-in-india/hyderabad": {
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -998,8 +974,8 @@
         }
       ],
       "initialRevalidateSeconds": false,
-      "srcRoute": "/study-abroad/new-zealand",
-      "dataRoute": "/study-abroad/new-zealand.rsc",
+      "srcRoute": "/study-in-india/hyderabad",
+      "dataRoute": "/study-in-india/hyderabad.rsc",
       "allowHeader": [
         "host",
         "x-matched-path",
@@ -1009,7 +985,7 @@
         "x-next-revalidate-tag-token"
       ]
     },
-    "/study-abroad/usa": {
+    "/study-abroad/netherlands": {
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1022,8 +998,32 @@
         }
       ],
       "initialRevalidateSeconds": false,
-      "srcRoute": "/study-abroad/usa",
-      "dataRoute": "/study-abroad/usa.rsc",
+      "srcRoute": "/study-abroad/netherlands",
+      "dataRoute": "/study-abroad/netherlands.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/two-wheeler-loan": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "Next-Action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/two-wheeler-loan",
+      "dataRoute": "/two-wheeler-loan.rsc",
       "allowHeader": [
         "host",
         "x-matched-path",
@@ -1037,8 +1037,8 @@
   "dynamicRoutes": {},
   "notFoundRoutes": [],
   "preview": {
-    "previewModeId": "88a97f4d020df615b8c3472b2e8a2d38",
-    "previewModeSigningKey": "08b6eb9a2012ad2dd92954d61fa1dc591db12e548e7c246b82c08e3d55aafa26",
-    "previewModeEncryptionKey": "4c97085b29776fe8aced782d74471b345358db363826ceb3085a04f00da6ac98"
+    "previewModeId": "a02368c2dd23e59afd87dbd9283165a1",
+    "previewModeSigningKey": "a9f1a53a129c1dfd42f80379c2b71c825690245d543a492353e61f4d5c978c67",
+    "previewModeEncryptionKey": "a5fe09f51aa6192d553331bdab58a8b20e3f4f6bec6b87567fb0a7431afa7751"
   }
 }
