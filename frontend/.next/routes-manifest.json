@@ -81,6 +81,12 @@
       "namedRegex": "^/bff/auth/otp/verify(?:/)?$"
     },
     {
+      "page": "/bff/auth/partner-onboarding-finalize",
+      "regex": "^/bff/auth/partner\\-onboarding\\-finalize(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/bff/auth/partner\\-onboarding\\-finalize(?:/)?$"
+    },
+    {
       "page": "/bff/auth/refresh",
       "regex": "^/bff/auth/refresh(?:/)?$",
       "routeKeys": {},

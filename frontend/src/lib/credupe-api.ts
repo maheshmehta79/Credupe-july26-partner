@@ -235,6 +235,83 @@ export const credupeApi = {
     },
   },
 
+  // ─── Partner onboarding (OTP-driven wizard) ───────────────────────────────
+  partnerOnboarding: {
+    start(input: { email: string; mobile: string; contactPerson: string }) {
+      return request<{ onboardingToken: string; expiresInSec: number }>(
+        "POST", "/partner-onboarding/start", input,
+      );
+    },
+    requestOtp(input: { channel: "mobile" | "email"; destination: string; onboardingToken: string }) {
+      return request<{ channel: string; destination: string; expiresInSec: number; devOtp?: string }>(
+        "POST", "/partner-onboarding/otp/request", input,
+      );
+    },
+    verifyOtp(input: { channel: "mobile" | "email"; destination: string; code: string; onboardingToken: string }) {
+      return request<{ onboardingToken: string; mobileVerified: boolean; emailVerified: boolean; bothVerified: boolean }>(
+        "POST", "/partner-onboarding/otp/verify", input,
+      );
+    },
+    /** Finalise hits a dedicated BFF route so the access/refresh cookies are set. */
+    async finalize(input: {
+      onboardingToken: string;
+      businessName: string;
+      gstNumber?: string;
+      panNumber?: string;
+      city?: string;
+      state?: string;
+      pincode?: string;
+      address?: string;
+      password?: string;
+      bankName?: string;
+      accountHolder?: string;
+      accountNumber?: string;
+      ifsc?: string;
+      documentIds?: string[];
+    }) {
+      const res = await authCall<{
+        user: { id: string; email: string; role: string };
+        partner: { id: string; partnerCode: string; businessName: string; onboardingStep: string; tier: string };
+        expiresIn: number;
+        generatedPassword?: string;
+      }>("POST", "/partner-onboarding-finalize", input);
+      setMe({ sub: res.user.id, email: res.user.email, role: res.user.role });
+      return res;
+    },
+  },
+
+  // ─── Partner dashboard (post-login) ────────────────────────────────────────
+  partner: {
+    me() { return request<any>("GET", "/partners/me"); },
+    update(patch: Record<string, any>) { return request<any>("PATCH", "/partners/me", patch); },
+    home() { return request<any>("GET", "/partner-dashboard/home"); },
+    earnings() { return request<any>("GET", "/partner-dashboard/earnings"); },
+    documents() { return request<any[]>("GET", "/partner-dashboard/documents"); },
+    leaderboard(metric: "disbursed" | "leads" | "commission" = "disbursed", limit = 25) {
+      return request<{
+        metric: string;
+        total: number;
+        top: Array<{
+          rank: number; partnerId: string; partnerCode: string | null;
+          businessName: string; city: string | null; tier: string | null;
+          value: number; isMe: boolean;
+        }>;
+        me: {
+          rank: number; partnerId: string; partnerCode: string | null;
+          businessName: string; city: string | null; tier: string | null;
+          value: number; isMe: boolean;
+        } | null;
+      }>("GET", `/partner-dashboard/leaderboard?metric=${metric}&limit=${limit}`);
+    },
+    commissionRules() {
+      return request<Array<{
+        loanType: string; ruleType: "PERCENT" | "FLAT";
+        payoutPct: number | null; flatAmount: number | null;
+        notes: string | null; active: boolean;
+      }>>("GET", "/commission-rules");
+    },
+  },
+
   notifications: {
     list(unreadOnly = false) {
       return request<Paged<any>>("GET", `/notifications${unreadOnly ? "?unreadOnly=true" : ""}`);

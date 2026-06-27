@@ -384,3 +384,10 @@
     color: hsl(0 0% 0%) !important;
   }
 }
+
+/* ── Partner onboarding & dashboard utility classes ───────────────── */
+@layer components {
+  .input {
+    @apply w-full px-3.5 py-2.5 rounded-lg border border-border bg-background text-sm text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none transition-all;
+  }
+}

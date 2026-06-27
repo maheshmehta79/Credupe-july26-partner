@@ -1,0 +1,68 @@
+{
+  "summary": "Tested partner-onboarding, partner-dashboard, commission-rules backend (15/15 pytest passed) and frontend wizard + dashboard. All backend endpoints behave as spec'd. Frontend partner-dashboard with seeded login is fully functional (header, KPIs, all 5 tabs, 3 leaderboard sub-tabs, earnings rate card). HOWEVER, the partner-gateway wizard cannot complete KYC step from the browser because the document presign/register endpoints return 401 (no auth token during onboarding); KYC slots never turn green and 'Continue' is blocked.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "PartnerGateway / KYC step (DocSlot)",
+        "issue": "Document presign + /documents register calls return 401 because the onboarding wizard has no Bearer token yet. Result: KYC slots show red AlertCircle, never light up green, and submitKyc() blocks navigation to Bank step. This makes the full UI wizard impossible to complete by a brand-new partner — even though the backend finalize() works when called with documentIds=[] (verified in pytest).",
+        "selector": "[data-testid='kyc-slot-pan-upload'], [data-testid='kyc-slot-aadhaar-upload'], [data-testid='kyc-slot-photo-upload'], [data-testid='kyc-slot-cheque-upload']",
+        "priority": "CRITICAL"
+      },
+      {
+        "component": "Login button name collision",
+        "issue": "Both the global header 'Login' link and the form submit button on /login expose role=button name='Login'. Minor — automated tests must use data-testid='login-submit-btn'. Not user-facing but worth deduping.",
+        "selector": "header button 'Login' vs [data-testid='login-submit-btn']",
+        "priority": "LOW"
+      }
+    ],
+    "integration_issues": [
+      {
+        "flow": "Partner Onboarding KYC upload",
+        "issue": "Frontend uses authenticated credupeApi.documents.presign/register endpoints during onboarding, but the wizard user is unauthenticated. The FE should either (a) use an onboarding-token-scoped variant of the document API, (b) defer document creation to the finalize call, or (c) make /documents presign + register Public when accompanied by a valid onboardingToken.",
+        "affected_selectors": ["[data-testid='kyc-slot-*-upload']", "[data-testid='onboard-kyc-next']"]
+      }
+    ],
+    "design_issues": [
+      {
+        "screen": "/partner-dashboard Profile tab",
+        "issues": [
+          "Seeded partner has no bank account → 'No payout account on file' instead of a masked-to-last-4 string. Either seed a bank account for partner@credupe.local so the masked-last-4 acceptance criterion can be verified, or mark the bank-masking test as conditional.",
+          "GST and PAN rows render as '—' (dash) for the seeded partner — purely seed-data gap."
+        ]
+      }
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_partner_onboarding_and_dashboard.py",
+    "/app/test_reports/pytest/iteration_2_partner.xml"
+  ],
+  "action_items": [
+    "FIX (CRITICAL): Either expose document presign/register as Public when an onboardingToken is supplied, OR remove the upload step from the UI wizard and just collect file metadata client-side, passing it through finalize. Without this fix the UI onboarding flow is non-functional end-to-end (backend works fine).",
+    "Seed partner@credupe.local with a bank_account JSON (and GST/PAN) so the dashboard Profile tab can render masked last-4 digits as documented.",
+    "Optional: rename the header 'Login' button to 'Sign in' to avoid duplicate accessible names with the form submit (cosmetic / a11y nicety).",
+    "Verified working: backend partner-onboarding full flow (start/otp/verify/finalize CRD-PA monotonic increment), partner-dashboard home/earnings/leaderboard/documents, commission-rules RBAC (PARTNER 403, ADMIN PUT 200), deprecated auth/register PARTNER → 400."
+  ],
+  "critical_code_review_comments": [
+    "partner-onboarding.service.ts generatePartnerCode uses order-by partnerCode desc + retry loop. Safe in single-instance preview but susceptible to race on horizontal scale — consider a Postgres SEQUENCE or SELECT…FOR UPDATE.",
+    "finalize() KYC status: hardKodes KycStatus.PENDING regardless of whether docs were attached. Comment says 'hasKycDocs ? PENDING : PENDING' — ternary collapses to a single value; either remove the conditional or set VERIFIED on doc presence.",
+    "PartnerGateway.tsx is 894 lines — exceeds the 700-line guideline. Split DocSlot, StepShell, OtpStep into separate files for maintainability.",
+    "Frontend KYC step has no guard that disables 'Continue' while uploads are in progress (uploading flag exists but isn't propagated to the button)."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_partner_onboarding_and_dashboard.py (new)"
+  ],
+  "success_rate": {
+    "backend": "100% (15/15)",
+    "frontend": "~70% (dashboard 100%, wizard 5/7 steps; KYC + bank + done unreachable due to 401 on document API)"
+  },
+  "test_credentials": "partner@credupe.local / Partner@123 (PARTNER, CRD-PA00001, GOLD, KYC Verified); admin@credupe.local / Admin@12345 (ADMIN). Both verified.",
+  "seed_data_creation": "Onboarding pytest creates throw-away partner users with email prefix TEST_partner_<rand>@credupe.test and mobile +9199xxxxxxxx. Partner codes auto-generate (observed up to CRD-PA00005 during this run).",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Backend partner module is solid — re-run /app/backend/tests/test_partner_onboarding_and_dashboard.py for regression. Frontend dashboard for seeded partner login works end-to-end; once the KYC presign/register 401 is fixed, re-run the wizard playwright script that uses set_input_files (NOT click on .upload buttons, which open OS file dialog and don't actually upload). Use /tmp/{pan.pdf,aadhaar.pdf,photo.jpg,cheque.pdf} fixtures and target the 5 hidden input[type=file] nodes in order: 0=PAN, 1=AADHAAR, 3=PHOTO, 4=CHEQUE (index 2 is the optional GST slot). The wizard's mobile-otp-autofill and email-otp-autofill testids work; the dev OTP banner does appear.",
+  "rca_of_the_issue": "Repro: open /partner-gateway → fill contact → send OTPs → autofill+verify mobile OTP → autofill+verify email OTP → fill business name → on KYC step upload any file. Network tab shows POST to /api/v1/documents/presign returning 401 ('Unauthorized'). Root cause: credupeApi.documents.presign/register inject the user's accessToken cookie which is absent (the user hasn't been created yet — finalize hasn't run). The backend's DocumentsController is gated behind @UseGuards(JwtAuthGuard). Mitigation options: (1) add an onboardingToken-aware @Public variant of presign+register (recommended; keeps server-side ownership trail), (2) accept the file metadata client-side and pass it directly to finalize as documentIds → finalize then creates the Document rows server-side, (3) drop the upload step entirely from the wizard until storage is wired up. Backend finalize already accepts documentIds=[] and returns 201 with a valid CRD-PA code, so option (2) is the smallest change."
+}

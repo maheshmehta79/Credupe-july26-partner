@@ -149,10 +149,12 @@ const Login = () => {
       } else {
         try {
           await credupeApi.auth.login(email, password);
-          // Role-aware redirect: employees land on their dashboard,
-          // everyone else on the home page.
           const me = credupeApi.getCachedUser();
-          window.location.href = me?.role === "EMPLOYEE" ? "/employee-dashboard" : "/";
+          // Role-aware redirect: employees → employee dashboard, partners → partner dashboard, everyone else → home.
+          window.location.href =
+            me?.role === "EMPLOYEE" ? "/employee-dashboard" :
+            me?.role === "PARTNER"  ? "/partner-dashboard" :
+            "/";
           return;
         } catch (e) {
           if (e instanceof CredupeApiError && e.status === 401) {

@@ -41,8 +41,10 @@ export class AuthService {
     if (role === Role.ADMIN) {
       throw new BadRequestException('Admin accounts cannot self-register');
     }
-    if (role === Role.PARTNER && !dto.businessName) {
-      throw new BadRequestException('businessName is required for partner registration');
+    if (role === Role.PARTNER) {
+      throw new BadRequestException(
+        'Partner accounts must complete OTP onboarding at /api/v1/partner-onboarding/start',
+      );
     }
 
     const user = await this.prisma.user.create({
@@ -55,13 +57,6 @@ export class AuthService {
           ? {
               customerProfile: {
                 create: { firstName: dto.firstName, lastName: dto.lastName },
-              },
-            }
-          : {}),
-        ...(role === Role.PARTNER
-          ? {
-              partnerProfile: {
-                create: { businessName: dto.businessName!, contactPerson: [dto.firstName, dto.lastName].filter(Boolean).join(' ') || null },
               },
             }
           : {}),

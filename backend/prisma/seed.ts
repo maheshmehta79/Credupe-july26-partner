@@ -47,7 +47,21 @@ async function main() {
       role: Role.PARTNER,
       mobile: '+919999900002',
       partnerProfile: {
-        create: { businessName: 'Acme Financial Services', contactPerson: 'Neha Verma', city: 'Bangalore', state: 'KA', kycStatus: 'VERIFIED' },
+        create: {
+          partnerCode: 'CRD-PA00001',
+          businessName: 'Acme Financial Services',
+          contactPerson: 'Neha Verma',
+          email: 'partner@credupe.local',
+          mobile: '+919999900002',
+          city: 'Bangalore', state: 'KA',
+          kycStatus: 'VERIFIED',
+          onboardingStep: 'COMPLETE',
+          tier: 'GOLD',
+          mobileVerifiedAt: new Date(),
+          emailVerifiedAt: new Date(),
+          agreementSignedAt: new Date(),
+          activatedAt: new Date(),
+        },
       },
     },
     update: {},
@@ -229,6 +243,95 @@ async function main() {
       create: t as any,
       update: t as any,
     });
+  }
+
+  // ── Commission rules (one per LoanType — admin can edit later)
+  const commissionRules: any[] = [
+    { loanType: LoanType.PERSONAL_LOAN,         ruleType: 'PERCENT', payoutPct: 1.20 },
+    { loanType: LoanType.HOME_LOAN,             ruleType: 'PERCENT', payoutPct: 0.50 },
+    { loanType: LoanType.LOAN_AGAINST_PROPERTY, ruleType: 'PERCENT', payoutPct: 0.80 },
+    { loanType: LoanType.BUSINESS_LOAN,         ruleType: 'PERCENT', payoutPct: 1.50 },
+    { loanType: LoanType.CAR_LOAN,              ruleType: 'PERCENT', payoutPct: 0.70 },
+    { loanType: LoanType.USED_CAR_LOAN,         ruleType: 'PERCENT', payoutPct: 0.90 },
+    { loanType: LoanType.TWO_WHEELER_LOAN,      ruleType: 'PERCENT', payoutPct: 1.20 },
+    { loanType: LoanType.EDUCATION_LOAN,        ruleType: 'PERCENT', payoutPct: 0.60 },
+    { loanType: LoanType.GOLD_LOAN,             ruleType: 'PERCENT', payoutPct: 0.50 },
+    { loanType: LoanType.MICRO_LOAN,            ruleType: 'PERCENT', payoutPct: 2.00 },
+    { loanType: LoanType.CREDIT_CARD,           ruleType: 'FLAT',    flatAmount: 1500 },
+  ];
+  for (const r of commissionRules) {
+    await prisma.commissionRule.upsert({
+      where: { loanType: r.loanType },
+      create: r,
+      update: {},
+    });
+  }
+  console.log(`→ commission rules: ${commissionRules.length}`);
+
+  // ── Demo leads + commissions for the partner (so dashboard isn't empty) ──
+  const partnerProfile = await prisma.partnerProfile.findUnique({ where: { userId: partner.id } });
+  const productCatalog = await prisma.loanProduct.findMany({ take: 6 });
+  if (partnerProfile && productCatalog.length) {
+    const demoLeads = [
+      { customerName: 'Suresh P.',  customerMobile: '+919812340001', loanType: LoanType.HOME_LOAN,      amountRequested: 4500000, status: 'CONVERTED'           as const, commissionAmt: 22500, commissionStatus: 'PAID'     as const },
+      { customerName: 'Meena K.',   customerMobile: '+919812340002', loanType: LoanType.PERSONAL_LOAN,  amountRequested:  600000, status: 'APPLICATION_CREATED' as const, commissionAmt:  7200, commissionStatus: 'PENDING'  as const },
+      { customerName: 'Rohan D.',   customerMobile: '+919812340003', loanType: LoanType.BUSINESS_LOAN,  amountRequested: 2500000, status: 'CONVERTED'           as const, commissionAmt: 37500, commissionStatus: 'PAID'     as const },
+      { customerName: 'Kavita S.',  customerMobile: '+919812340004', loanType: LoanType.CREDIT_CARD,    amountRequested:       0, status: 'CONVERTED'           as const, commissionAmt:  1500, commissionStatus: 'APPROVED' as const },
+      { customerName: 'Vikas R.',   customerMobile: '+919812340005', loanType: LoanType.CAR_LOAN,       amountRequested:  900000, status: 'QUALIFIED'           as const, commissionAmt:  6300, commissionStatus: 'PENDING'  as const },
+      { customerName: 'Anita J.',   customerMobile: '+919812340006', loanType: LoanType.TWO_WHEELER_LOAN, amountRequested:  120000, status: 'CONVERTED'         as const, commissionAmt:  1440, commissionStatus: 'PAID'     as const },
+      { customerName: 'Bhavesh M.', customerMobile: '+919812340007', loanType: LoanType.LOAN_AGAINST_PROPERTY, amountRequested: 8000000, status: 'CONTACTED'    as const, commissionAmt: 64000, commissionStatus: 'PENDING'  as const },
+    ];
+    for (const seed of demoLeads) {
+      const existing = await prisma.lead.findFirst({
+        where: { partnerId: partnerProfile.id, customerMobile: seed.customerMobile },
+      });
+      if (existing) continue;
+
+      // For CONVERTED, also create a DISBURSED application so leaderboard "disbursed" metric works.
+      let applicationId: string | undefined;
+      if (seed.status === 'CONVERTED' && seed.loanType !== LoanType.CREDIT_CARD) {
+        const product = productCatalog.find((p) => p.loanType === seed.loanType) || productCatalog[0];
+        const app = await prisma.loanApplication.create({
+          data: {
+            referenceNo: `CRD-APP-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+            userId: customer.id,                       // tied to demo customer
+            productId: product.id,
+            lenderId: product.lenderId,
+            loanType: seed.loanType,
+            amountRequested: seed.amountRequested as any,
+            approvedAmount: seed.amountRequested as any,
+            tenureMonths: 60,
+            status: 'DISBURSED',
+            approvedRate: 12.5 as any,
+            disbursedAt: new Date(),
+          },
+        });
+        applicationId = app.id;
+      }
+      const lead = await prisma.lead.create({
+        data: {
+          partnerId: partnerProfile.id,
+          createdById: partner.id,
+          customerName: seed.customerName,
+          customerMobile: seed.customerMobile,
+          loanType: seed.loanType,
+          amountRequested: seed.amountRequested as any,
+          status: seed.status,
+          applicationId,
+        },
+      });
+      await prisma.commission.create({
+        data: {
+          partnerId: partnerProfile.id,
+          leadId: lead.id,
+          amount: seed.commissionAmt as any,
+          payoutPct: seed.loanType === LoanType.CREDIT_CARD ? null : 1 as any,
+          status: seed.commissionStatus,
+          paidAt: seed.commissionStatus === 'PAID' ? new Date() : null,
+        },
+      });
+    }
+    console.log(`→ demo leads + commissions seeded for partner ${partnerProfile.partnerCode}`);
   }
 
   console.log(`✓ seed done — admin=${adminEmail}, customer=customer@credupe.local (Customer@123), partner=partner@credupe.local (Partner@123)`);

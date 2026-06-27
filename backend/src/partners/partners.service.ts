@@ -20,10 +20,9 @@ export class PartnersService {
     const data = { ...rest, ...(panLast4 ? { panLast4 } : {}), updatedBy: userId };
     const existing = await this.prisma.partnerProfile.findUnique({ where: { userId } });
     if (!existing) {
-      if (!dto.businessName) throw new BadRequestException('businessName required');
-      return this.prisma.partnerProfile.create({
-        data: { userId, businessName: dto.businessName, ...data, createdBy: userId },
-      });
+      throw new BadRequestException(
+        'Partner profile not found. Please complete onboarding at /partner-onboarding/start first.',
+      );
     }
     return this.prisma.partnerProfile.update({ where: { userId }, data });
   }

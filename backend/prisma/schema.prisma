@@ -145,17 +145,48 @@ model EmployeeProfile {
 }
 
 // ─── Partner (DSA/Agent) ────────────────────────────────────────────────────
+enum PartnerTier {
+  BRONZE
+  SILVER
+  GOLD
+  PLATINUM
+}
+
+enum PartnerOnboardingStep {
+  CONTACT           // mobile + email entered
+  MOBILE_VERIFIED   // mobile OTP verified
+  EMAIL_VERIFIED    // email OTP verified
+  BUSINESS_DETAILS  // company info captured
+  KYC_DOCS          // PAN/Aadhaar/GST uploaded
+  BANK_DETAILS      // payout account added
+  AGREEMENT         // T&C accepted
+  COMPLETE          // ready to transact
+}
+
 model PartnerProfile {
   id            String    @id @default(uuid())
   userId        String    @unique
+  partnerCode   String    @unique           // e.g. "CRD-PA12345"
   businessName  String
   contactPerson String?
+  email         String?                     // denormalised for quick listing
+  mobile        String?                     // denormalised for quick listing
   city          String?
   state         String?
   pincode       String?
+  address       String?
   gstNumber     String?
+  panNumber     String?                     // full PAN (encrypted at-rest in prod)
   panLast4      String?
+  aadhaarLast4  String?
+  bankAccount   Json?                       // { accountHolder, accountNumber, ifsc, bankName }
+  tier          PartnerTier @default(BRONZE)
+  onboardingStep PartnerOnboardingStep @default(CONTACT)
   kycStatus     KycStatus @default(PENDING)
+  mobileVerifiedAt DateTime?
+  emailVerifiedAt  DateTime?
+  agreementSignedAt DateTime?
+  activatedAt   DateTime?
   parentPartnerId String?  // optional hierarchy: Admin → Manager → Agent
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
@@ -168,6 +199,28 @@ model PartnerProfile {
   children      PartnerProfile[] @relation("PartnerHierarchy")
   leads         Lead[]
   commissions   Commission[]
+}
+
+// ─── Commission Rules (per loan product, admin-editable) ───────────────────
+enum CommissionType {
+  PERCENT          // % of disbursed amount
+  FLAT             // ₹ per converted lead
+}
+
+model CommissionRule {
+  id           String         @id @default(uuid())
+  loanType     LoanType       @unique          // one rule per LoanType (override via productId optional in future)
+  ruleType     CommissionType @default(PERCENT)
+  payoutPct    Decimal?       @db.Decimal(5, 2)  // when PERCENT
+  flatAmount   Decimal?       @db.Decimal(12, 2) // when FLAT
+  minAmount    Decimal?       @db.Decimal(14, 2)
+  maxAmount    Decimal?       @db.Decimal(14, 2)
+  notes        String?
+  active       Boolean        @default(true)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  createdBy    String?
+  updatedBy    String?
 }
 
 // ─── Lender & Loan Products ─────────────────────────────────────────────────
